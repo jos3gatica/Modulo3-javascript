@@ -1,0 +1,138 @@
+:root,
+[data-theme="light"] {
+  /* ─── Tipografía y espaciado (sin cambios) ─── */
+  --text-xs:   clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem, 1.2rem + 1.25vw, 2rem);
+
+  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
+  --space-4: 1rem;     --space-5: 1.25rem;  --space-6: 1.5rem;
+  --space-8: 2rem;     --space-10: 2.5rem;  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ─── Superficies: papel mate, no blanco puro ─── */
+  --color-bg:             #f5f4f0;   /* Blanco roto con temperatura papel */
+  --color-surface:        #f9f8f5;   /* Primera capa levantada */
+  --color-surface-2:      #ffffff;   /* Tarjetas y modales, el punto más claro */
+  --color-surface-offset: #eceae5;   /* Offset más marcado, sustituye al cyan original */
+  --color-border:         #d6d3cc;
+  --color-divider:        #dedad4;
+
+  /* ─── Texto: más contraste, menos gris medio ─── */
+  --color-text:       #1f1c16;   /* Casi negro cálido, no frío */
+  --color-text-muted: #605d57;   /* 5.2:1 sobre surface — pasa WCAG AA */
+  --color-text-faint: #9e9b93;   /* Decorativo/terciario */
+
+  /* ─── Acento primario: teal profundo, no agresivo ─── */
+  --color-primary:          #0a7f87;   /* Más saturado y vivo que el original */
+  --color-primary-hover:    #085f65;
+  --color-primary-highlight:#d4ebec;
+
+  /* ─── Semánticos ─── */
+  --color-success: #3d7320;
+  --color-warning: #8a3c14;
+  --color-error:   #9c2574;
+
+  /* ─── Sombras (tono-matched a superficies cálidas) ─── */
+  --shadow-sm: 0 1px 3px oklch(0.18 0.01 80 / 0.09);
+  --shadow-md: 0 8px 28px oklch(0.18 0.01 80 / 0.11);
+
+  /* ─── Forma y movimiento (sin cambios) ─── */
+  --radius-sm:   0.5rem;
+  --radius-md:   0.9rem;
+  --radius-lg:   1.25rem;
+  --radius-full: 9999px;
+  --transition:  180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+
+[data-theme="dark"] {
+  /* ─── Superficies: undertone frío muy sutil (no café) ─── */
+  --color-bg:             #0d0f10;   /* Negro con matiz pizarra, no warm-black */
+  --color-surface:        #141719;   /* Capa base con temperatura neutra-fría */
+  --color-surface-2:      #1b1e21;   /* Tarjetas levantadas */
+  --color-surface-offset: #22262a;   /* Offset más visible */
+  --color-border:         #2e3336;
+  --color-divider:        #252a2d;
+
+  /* ─── Texto: blanco con matiz neutro (no warm-beige) ─── */
+  --color-text:       #e2e6e8;
+  --color-text-muted: #9ba4ab;   /* 4.6:1 sobre surface — pasa WCAG AA */
+  --color-text-faint: #5f6a70;
+
+  /* ─── CYAN como acento dominante ─── */
+  --color-primary:          #22c5d8;   /* Cyan vibrante, legible sobre dark */
+  --color-primary-hover:    #65d6e4;   /* Hover más claro — elegante */
+  --color-primary-highlight:#0e2f34;   /* Background sutilísimo para selected states */
+
+  /* ─── Semánticos en modo oscuro ─── */
+  --color-success: #7ab857;
+  --color-warning: #cf874e;
+  --color-error:   #cc5aa0;
+
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.35);
+  --shadow-md: 0 10px 30px oklch(0 0 0 / 0.38);
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg:             #0d0f10;
+    --color-surface:        #141719;
+    --color-surface-2:      #1b1e21;
+    --color-surface-offset: #22262a;
+    --color-border:         #2e3336;
+    --color-divider:        #252a2d;
+    --color-text:           #e2e6e8;
+    --color-text-muted:     #9ba4ab;
+    --color-text-faint:     #5f6a70;
+    --color-primary:        #22c5d8;
+    --color-primary-hover:  #65d6e4;
+    --color-primary-highlight: #0e2f34;
+    --color-success: #7ab857;
+    --color-warning: #cf874e;
+    --color-error:   #cc5aa0;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--color-bg), var(--color-surface-offset));
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; }
+a { color: inherit; }
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100%;
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-full);
+}
+.skip-link:focus { top: var(--space-4); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

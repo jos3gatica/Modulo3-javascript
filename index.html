@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABP Módulo3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles/base.css" />
+  <link rel="stylesheet" href="./assets/styles/layout.css" />
+  <link rel="stylesheet" href="./assets/styles/components.css" />
+  <script type="module" src="./src/app/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Módulo 3</p>
+        <h1>Proyecto ABP</h1>
+        <p class="header-copy">Versión con interfaz visual, manteniendo la lógica, prompts, logs y funcionalidades de la versión original de consola.</p>
+      </div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main id="contenido" class="container main-layout">
+    <section class="hero-panel" aria-labelledby="panel-principal">
+      <div>
+        <p class="section-label">Panel principal</p>
+        <h2 id="panel-principal">Aplicación modular con UI</h2>
+        <p>La lógica del proyecto fue reorganizada en módulos separados para datos, reglas de negocio, estado y renderizado visual.</p>
+      </div>
+      <div class="stats-grid" id="platform-stats"></div>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Calculadora</p>
+            <h2>Operaciones básicas</h2>
+          </div>
+        </div>
+        <form id="calculator-form" class="stack-md">
+          <div class="field-grid">
+            <label class="field">
+              <span>Primer número</span>
+              <input type="number" name="num1" step="any" required />
+            </label>
+            <label class="field">
+              <span>Segundo número</span>
+              <input type="number" name="num2" step="any" required />
+            </label>
+          </div>
+          <label class="field">
+            <span>Operación</span>
+            <select name="operation" required>
+              <option value="suma">Suma</option>
+              <option value="resta">Resta</option>
+              <option value="multiplicacion">Multiplicación</option>
+              <option value="division">División</option>
+            </select>
+          </label>
+          <div class="actions-row">
+            <button class="btn btn-primary" type="submit">Calcular</button>
+            <button class="btn btn-secondary" type="reset">Limpiar</button>
+          </div>
+        </form>
+        <div id="calculator-result" class="result-box" aria-live="polite"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Registro</p>
+            <h2>Registrar usuario</h2>
+          </div>
+        </div>
+        <form id="register-form" class="stack-md">
+          <label class="field">
+            <!-- <span>Nombre</span> -->
+            <input type="text" name="username" placeholder="Ingresar nombre y apellido" required />
+          </label>
+          <div class="actions-row">
+            <button class="btn btn-primary" type="submit">Registrar</button>
+          </div>
+        </form>
+        <div id="register-result" class="result-box" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section class="card stack-lg" aria-labelledby="cursos-title">
+      <div class="card-head card-head-wrap">
+        <div>
+          <p class="section-label">Cursos</p>
+          <h2 id="cursos-title">Gestión y filtros</h2>
+        </div>
+        <div class="filter-actions" role="group" aria-label="Filtros de cursos">
+          <button class="btn btn-secondary" type="button" data-filter="all">Todos</button>
+          <button class="btn btn-secondary" type="button" data-filter="active">Activos</button>
+          <button class="btn btn-secondary" type="button" data-filter="available">Con cupos</button>
+        </div>
+      </div>
+      <div id="courses-summary" class="inline-note"></div>
+      <div id="courses-list" class="courses-grid"></div>
+    </section>
+
+    <section class="grid grid-2">
+      <article class="card stack-md">
+        <div>
+          <p class="section-label">Resumen</p>
+          <h2>Categorías</h2>
+        </div>
+        <div id="categories-summary" class="summary-grid"></div>
+      </article>
+
+      <article class="card stack-md">
+        <div>
+          <p class="section-label">Actividad</p>
+          <h2>Mensajes del sistema</h2>
+        </div>
+        <div id="notifications" class="notifications" aria-live="polite"></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
